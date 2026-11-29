@@ -4,20 +4,20 @@
 set -e
 
 # DEBUG
-set -o xtrace
+# set -o xtrace
 
 while getopts ":i" opt; do
   case "$opt" in
     i)
       QUALITY="insider"
-      [[ -z "${COLOR}" ]] && COLOR="orange1"
+      [[ -z "${COLOR}" ]] && COLOR="red1"
       ;;
     *)
       ;;
   esac
 done
 
-[[ -z "${COLOR}" ]] && COLOR="blue1"
+[[ -z "${COLOR}" ]] && COLOR="purple1"
 [[ -z "${QUALITY}" ]] && QUALITY="stable"
 [[ -z "${SRC_PREFIX}" ]] && SRC_PREFIX=""
 [[ -z "${VSCODE_PREFIX}" ]] && VSCODE_PREFIX=""
