@@ -10,6 +10,7 @@ env:
   APP_NAME: VSCodium AI
   ASSETS_REPOSITORY: ${{ github.repository }}-insiders
   BINARY_NAME: codium-insiders
+  FOSS_BUILD: no
   GH_REPO_PATH: ${{ github.repository }}
   GITHUB_BRANCH: insider
   ORG_NAME: ${{ github.repository_owner }}
