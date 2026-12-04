@@ -25,4 +25,4 @@ fi
 npm run copy-policy-dto --prefix build
 node build/lib/policies/policyGenerator.ts build/lib/policies/policyData.jsonc "${VSCODE_PLATFORM}"
 
-npm run gulp "vscode-darwin-${VSCODE_ARCH}-min-packing"
+npm run gulp "vscode-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min-packing"

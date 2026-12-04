@@ -162,6 +162,8 @@ fi
 
 if [[ -d "../patches/${OS_NAME}/" ]]; then
   apply_patch_dir "../patches/${OS_NAME}"
+
+  apply_patch_dir "../patches/${OS_NAME}/foss-${FOSS_BUILD}"
 fi
 
 apply_patch_dir "../patches/user"
