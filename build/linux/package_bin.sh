@@ -137,7 +137,7 @@ node build/azure-pipelines/distro/mixin-npm.ts
 # delete native files built in the `compile` step
 find .build/extensions -type f -name '*.node' -print -delete
 
-. ../../package.sh
+. ../package.sh
 
 if [[ -f "../build/linux/${VSCODE_ARCH}/ripgrep.sh" ]]; then
   bash "../build/linux/${VSCODE_ARCH}/ripgrep.sh" "../VSCode-linux-${VSCODE_ARCH}/resources/app/node_modules"

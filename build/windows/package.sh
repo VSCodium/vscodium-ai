@@ -31,7 +31,7 @@ if [[ "${VSCODE_ARCH}" == "x64" ]]; then
   . ../build/windows/install_inno_update.sh
 fi
 
-. ../../package.sh
+. ../package.sh
 
 . ../build_cli.sh
 
