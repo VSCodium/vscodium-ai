@@ -195,6 +195,23 @@ node build/azure-pipelines/distro/mixin-npm.ts
 
 export VSCODE_NODE_GLIBC="-glibc-${GLIBC_VERSION}"
 
+if [[ "${FOSS_BUILD}" == "no" ]]; then
+  node build/agent-sdk/produce.ts --vscode-platform="${VSCODE_PLATFORM}" --arch="${VSCODE_ARCH}"
+
+  rm -rf .build/extensions/copilot
+
+  mkdir .build/tmp-copilot
+
+  cd extensions/copilot
+  npx vsce package -o copilot-chat.vsix
+  mv copilot-chat.vsix ../../.build/tmp-copilot
+
+  cd ../../.build/tmp-copilot
+  unzip copilot-chat.vsix
+  mv extension ../extensions/copilot
+  cd ../..
+fi
+
 if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then
   echo "Building REH"
   npm run gulp "vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min"
