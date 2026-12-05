@@ -6,7 +6,7 @@ node build/agent-sdk/produce.ts --vscode-platform="${VSCODE_PLATFORM}" --arch="$
 
 rm -rf .build/extensions/copilot
 
-mkdir .build/tmp-copilot
+mkdir -p .build/tmp-copilot
 
 cd extensions/copilot
 npx vsce package -o copilot-chat.vsix
@@ -16,3 +16,5 @@ cd ../../.build/tmp-copilot
 unzip copilot-chat.vsix
 mv extension ../extensions/copilot
 cd ../..
+
+rm -rf .build/tmp-copilot

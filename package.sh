@@ -5,7 +5,7 @@ set -ex
 node build/dictation-runtime/produce.ts --vscode-platform="${VSCODE_PLATFORM}" --arch="${VSCODE_ARCH}"
 
 if [[ "${FOSS_BUILD}" == "no" ]]; then
-  . ./package_foss_no.sh
+  . ../package_foss_no.sh
 fi
 
 # generate Group Policy definitions
