@@ -195,26 +195,16 @@ node build/azure-pipelines/distro/mixin-npm.ts
 
 export VSCODE_NODE_GLIBC="-glibc-${GLIBC_VERSION}"
 
-if [[ "${FOSS_BUILD}" == "no" ]]; then
-  node build/agent-sdk/produce.ts --vscode-platform="${VSCODE_PLATFORM}" --arch="${VSCODE_ARCH}"
-
-  rm -rf .build/extensions/copilot
-
-  mkdir .build/tmp-copilot
-
-  cd extensions/copilot
-  npx vsce package -o copilot-chat.vsix
-  mv copilot-chat.vsix ../../.build/tmp-copilot
-
-  cd ../../.build/tmp-copilot
-  unzip copilot-chat.vsix
-  mv extension ../extensions/copilot
-  cd ../..
-fi
-
 if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then
   echo "Building REH"
-  npm run gulp "vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min"
+  # npm run gulp "vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min"
+  npm run gulp vscode-reh-min-prepack
+
+  if [[ "${FOSS_BUILD}" == "no" ]]; then
+    . ../package_foss_no.sh
+  fi
+
+  npm run gulp "vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min-packing"
 
   EXPECTED_GLIBC_VERSION="${EXPECTED_GLIBC_VERSION}" EXPECTED_GLIBCXX_VERSION="${GLIBCXX_VERSION}" SEARCH_PATH="../vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}" ./build/azure-pipelines/linux/verify-glibc-requirements.sh
 
@@ -236,7 +226,14 @@ fi
 
 if [[ "${SHOULD_BUILD_REH_WEB}" != "no" ]]; then
   echo "Building REH-web"
-  npm run gulp "vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min"
+  # npm run gulp "vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min"
+  npm run gulp vscode-reh-web-min-prepack
+
+  if [[ "${FOSS_BUILD}" == "no" ]]; then
+    . ../package_foss_no.sh
+  fi
+
+  npm run gulp "vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min-packing"
 
   EXPECTED_GLIBC_VERSION="${EXPECTED_GLIBC_VERSION}" EXPECTED_GLIBCXX_VERSION="${GLIBCXX_VERSION}" SEARCH_PATH="../vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}" ./build/azure-pipelines/linux/verify-glibc-requirements.sh
 
