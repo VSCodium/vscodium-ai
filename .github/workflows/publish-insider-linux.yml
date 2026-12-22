@@ -534,7 +534,7 @@ jobs:
       contents: write
     env:
       RELEASE_VERSION: ${{ needs.check.outputs.RELEASE_VERSION }}
-      SNAP_NAME: codium-insiders
+      SNAP_NAME: codium-ai-insiders
     strategy:
       fail-fast: false
       matrix:
