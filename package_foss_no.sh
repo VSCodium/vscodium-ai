@@ -13,8 +13,15 @@ npx vsce package -o copilot-chat.vsix
 mv copilot-chat.vsix ../../.build/tmp-copilot
 
 cd ../../.build/tmp-copilot
-unzip copilot-chat.vsix
+
+if [[ "${VSCODE_PLATFORM}" == "win32" ]]; then
+  7z.exe x copilot-chat.vsix
+else
+  unzip copilot-chat.vsix
+fi
+
 mv extension ../extensions/copilot
+
 cd ../..
 
 rm -rf .build/tmp-copilot
