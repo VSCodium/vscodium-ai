@@ -197,7 +197,6 @@ export VSCODE_NODE_GLIBC="-glibc-${GLIBC_VERSION}"
 
 if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then
   echo "Building REH"
-  # npm run gulp "vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min"
   npm run gulp vscode-reh-min-prepack
 
   if [[ "${FOSS_BUILD}" == "no" ]]; then
@@ -222,7 +221,6 @@ fi
 
 if [[ "${SHOULD_BUILD_REH_WEB}" != "no" ]]; then
   echo "Building REH-web"
-  # npm run gulp "vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min"
   npm run gulp vscode-reh-web-min-prepack
 
   if [[ "${FOSS_BUILD}" == "no" ]]; then
