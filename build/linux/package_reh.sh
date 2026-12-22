@@ -214,10 +214,6 @@ if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then
 
   pushd "../vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}"
 
-  if [[ -f "../build/linux/${VSCODE_ARCH}/ripgrep.sh" ]]; then
-    bash "../build/linux/${VSCODE_ARCH}/ripgrep.sh" "node_modules"
-  fi
-
   echo "Archiving REH"
   tar czf "../assets/${APP_NAME_LC}-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" .
 
@@ -242,10 +238,6 @@ if [[ "${SHOULD_BUILD_REH_WEB}" != "no" ]]; then
   # fi
 
   pushd "../vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}"
-
-  if [[ -f "../build/linux/${VSCODE_ARCH}/ripgrep.sh" ]]; then
-    bash "../build/linux/${VSCODE_ARCH}/ripgrep.sh" "node_modules"
-  fi
 
   echo "Archiving REH-web"
   tar czf "../assets/${APP_NAME_LC}-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" .

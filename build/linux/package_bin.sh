@@ -139,11 +139,6 @@ find .build/extensions -type f -name '*.node' -print -delete
 
 . ../package.sh
 
-if [[ -f "../build/linux/${VSCODE_ARCH}/ripgrep.sh" ]]; then
-  bash "../build/linux/${VSCODE_ARCH}/ripgrep.sh" "../VSCode-linux-${VSCODE_ARCH}/resources/app/node_modules"
-  bash "../build/linux/${VSCODE_ARCH}/ripgrep.sh" "../VSCode-linux-${VSCODE_ARCH}/resources/app/node_modules.asar.unpacked"
-fi
-
 find "../VSCode-linux-${VSCODE_ARCH}" -print0 | xargs -0 touch -c
 
 . ../build_cli.sh
