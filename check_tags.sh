@@ -24,6 +24,7 @@ APP_NAME_LC="$( echo "${APP_NAME}" | awk '{print tolower($0)}' )"
 if [[ "${SHOULD_DEPLOY}" == "no" ]]; then
   ASSETS="null"
 else
+  # https://api.github.com/repos/VSCodium/vscodium-ai-insiders/releases/latest
   GITHUB_RESPONSE=$( curl -s -H "Authorization: token ${GITHUB_TOKEN}" "https://api.${GH_HOST}/repos/${ASSETS_REPOSITORY}/releases/latest" )
   LATEST_VERSION=$( echo "${GITHUB_RESPONSE}" | jq -c -r '.tag_name' )
   RECHECK_ASSETS="${SHOULD_BUILD}"
@@ -61,8 +62,13 @@ else
       ASSETS="null"
     fi
   else
-    echo "can't check assets"
-    exit 1
+    if [[ -n "${RELEASE_VERSION}" && "${NEW_RELEASE}" == "true" ]]; then
+      echo "New release build"
+      export SHOULD_BUILD="yes"
+    else
+      echo "can't check assets"
+      exit 1
+    fi
   fi
 fi
 
